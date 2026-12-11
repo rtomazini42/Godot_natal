@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bxo6rvoj0sb22"]
+
+[ext_resource type="Texture2D" uid="uid://b2ij66vkmu120" path="res://assets/fike16z16-Sheet.png" id="1_vmnp0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfu7s"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1hvb"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0opdp"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kd1s"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jxgwd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfu7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1hvb")
+}],
+"loop": true,
+"name": &"anda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0opdp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kd1s")
+}],
+"loop": true,
+"name": &"pula",
+"speed": 5.0
+}]
+
+[node name="Node" type="Node" unique_id=338349935]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=534375295]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_jxgwd")
+animation = &"anda"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=780204889]
+scale = Vector2(3, 3)
