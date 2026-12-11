@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://rjw2jyhs2gnd"]
+
+[ext_resource type="PackedScene" uid="uid://bn1hldvof75ol" path="res://cenas/atores/planeta.tscn" id="1_bk6ow"]
+[ext_resource type="PackedScene" uid="uid://crgrr1fxp7eti" path="res://cenas/atores/nave.tscn" id="2_5m5kf"]
+[ext_resource type="PackedScene" uid="uid://dgf1cdxlvkv88" path="res://cenas/atores/objeto_teste.tscn" id="3_bk6ow"]
+[ext_resource type="PackedScene" uid="uid://cwjqgmawbin54" path="res://cenas/atores/rapto_teste.tscn" id="4_571th"]
+[ext_resource type="Texture2D" uid="uid://ww4bm2hioq3b" path="res://assets/Sem título.jpeg" id="5_w25p7"]
+
+[node name="testes2" type="Node2D" unique_id=75668050]
+
+[node name="Planeta" parent="." unique_id=325617574 instance=ExtResource("1_bk6ow")]
+position = Vector2(320, 1256)
+
+[node name="Nave" parent="." unique_id=1373575785 node_paths=PackedStringArray("currentplanet") instance=ExtResource("2_5m5kf")]
+position = Vector2(320, 240)
+freeze_mode = 1
+currentplanet = NodePath("../Planeta")
+
+[node name="Camera2D" type="Camera2D" parent="Nave" unique_id=465527668]
+rotation = -1.5707964
+
+[node name="Objeto_teste" parent="." unique_id=61065594 instance=ExtResource("3_bk6ow")]
+position = Vector2(784, 296)
+
+[node name="Rapto_teste" parent="." unique_id=380685560 instance=ExtResource("4_571th")]
+position = Vector2(200, 280)
+
+[node name="SemTítulo" type="Sprite2D" parent="." unique_id=766580231]
+position = Vector2(376, 328)
+texture = ExtResource("5_w25p7")
