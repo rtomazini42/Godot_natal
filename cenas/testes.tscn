@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bxo6rvoj0sb22"]
 
 [ext_resource type="Texture2D" uid="uid://b2ij66vkmu120" path="res://assets/fike16z16-Sheet.png" id="1_vmnp0"]
+[ext_resource type="Script" uid="uid://fc5a4x1fh6jw" path="res://cenas/controle.gd" id="1_xfu7s"]
+[ext_resource type="Texture2D" uid="uid://cbha08q57rn8u" path="res://assets/provisi.webp" id="3_t1hvb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xfu7s"]
 atlas = ExtResource("1_vmnp0")
@@ -48,12 +50,16 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Node" type="Node" unique_id=338349935]
+[node name="Controlador" type="Node" unique_id=338349935]
+script = ExtResource("1_xfu7s")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=534375295]
+[node name="player" type="AnimatedSprite2D" parent="." unique_id=534375295]
+z_index = 1
+position = Vector2(320, 320)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_jxgwd")
-animation = &"anda"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=780204889]
-scale = Vector2(3, 3)
+[node name="planeta" type="Sprite2D" parent="." unique_id=803672023]
+position = Vector2(320.00003, 864)
+scale = Vector2(2.2109375, 2.2109375)
+texture = ExtResource("3_t1hvb")
