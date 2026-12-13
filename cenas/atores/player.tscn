@@ -1,13 +1,21 @@
 [gd_scene format=3 uid="uid://c05mbak0aqnb8"]
 
 [ext_resource type="Script" uid="uid://cswwbscgtl5dm" path="res://cenas/atores/player.gd" id="1_y5b3y"]
-[ext_resource type="Texture2D" uid="uid://biluce8qfsalq" path="res://assets/WhatsApp Unknown 2026-12-12 at 9.24.56 PM/nave.png" id="2_y5b3y"]
+[ext_resource type="Texture2D" uid="uid://biluce8qfsalq" path="res://assets/gia_assets/nave.png" id="2_y5b3y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
 size = Vector2(48, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mdors"]
 size = Vector2(32, 95.15035)
+
+[sub_resource type="Gradient" id="Gradient_y5b3y"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 0, 1, 0.84705883, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2jv8s"]
+gradient = SubResource("Gradient_y5b3y")
+fill_from = Vector2(0.017094018, 0)
 
 [node name="Player" type="Node2D" unique_id=1612335775]
 script = ExtResource("1_y5b3y")
@@ -30,14 +38,14 @@ scale = Vector2(1, 1.8746749)
 position = Vector2(0, 50.57517)
 shape = SubResource("RectangleShape2D_mdors")
 
-[node name="faixe" type="ColorRect" parent="AreaAbdu" unique_id=438569565]
+[node name="faixe_old" type="ColorRect" parent="AreaAbdu" unique_id=438569565]
 visible = false
 offset_left = -16.0
 offset_top = -1.0668516
 offset_right = 16.0
 offset_bottom = 46.933147
-scale = Vector2(1, 1.6187742)
-color = Color(1, 1, 1, 0.49803922)
+scale = Vector2(1, 2.0668519)
+color = Color(1, 0.92156863, 1, 0.43529412)
 metadata/_edit_use_anchors_ = true
 
 [node name="faixe_part" type="CPUParticles2D" parent="AreaAbdu" unique_id=1127487763]
@@ -50,6 +58,13 @@ emission_shape = 1
 emission_sphere_radius = 15.46
 spread = 133.87
 gravity = Vector2(0, -90)
+
+[node name="faixe" type="Sprite2D" parent="AreaAbdu" unique_id=722395999]
+visible = false
+position = Vector2(9.313226e-10, 51.208885)
+rotation = -1.5707964
+scale = Vector2(1.5432504, 0.48634467)
+texture = SubResource("GradientTexture2D_2jv8s")
 
 [connection signal="body_entered" from="nave_area" to="." method="_on_nave_area_body_entered"]
 [connection signal="body_entered" from="AreaAbdu" to="." method="_on_area_abdu_body_entered"]

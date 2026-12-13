@@ -7,7 +7,7 @@
 size = Vector2(167.5, 71.00001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cv2wx"]
-size = Vector2(167.5, 58)
+size = Vector2(219.5, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
 size = Vector2(150, 58)
@@ -38,7 +38,7 @@ wait_time = 5.0
 
 [node name="area_abducao" type="CollisionShape2D" parent="." unique_id=660559196]
 visibility_layer = 3
-position = Vector2(56.25, -3.8146973e-06)
+position = Vector2(82.25, -3.8146973e-06)
 shape = SubResource("RectangleShape2D_cv2wx")
 disabled = true
 

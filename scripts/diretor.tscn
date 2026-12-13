@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://n0l7227ch30n"]
+
+[ext_resource type="Script" uid="uid://c0j8aatd1prgo" path="res://diretor.gd" id="1_0l4c6"]
+[ext_resource type="PackedScene" uid="uid://te3qmlnsx5fa" path="res://cenas/menu_inicial.tscn" id="2_bcrra"]
+
+[node name="diretor" type="Node" unique_id=1412720556]
+script = ExtResource("1_0l4c6")
+
+[node name="MenuInicial" parent="." unique_id=311487328 instance=ExtResource("2_bcrra")]
+
+[connection signal="play_apertado" from="MenuInicial" to="." method="_on_menu_inicial_play_apertado"]

@@ -14,7 +14,11 @@ radius = 400.08
 disable_mode = 1
 physics_material_override = SubResource("PhysicsMaterial_o3qj0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1507318792]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=426373347]
+polygon = PackedVector2Array(-1, 229, -42, 224, -75, 211, -118, 194, -163, 152, -192, 125, -205, 85, -222, 55, -225, 14, -225, -55, -208, -99, -193, -128, -166, -163, -142, -182, -101, -210, -34, -225, 50, -225, 82, -207, 110, -194, 135, -166, 181, -127, 212, -78, 221, -22, 219, 36, 199, 95, 157, 161, 102, 203, 38, 223)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=200320883]
+visible = false
 shape = SubResource("CircleShape2D_7nlhx")
 
 [node name="GravityPoint" type="Area2D" parent="." unique_id=1620382851]

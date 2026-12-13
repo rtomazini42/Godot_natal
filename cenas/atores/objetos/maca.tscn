@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://r6hxbvys0sqx"]
+
+[ext_resource type="Script" uid="uid://dtcq85e7lc7cp" path="res://cenas/atores/bonecos.gd" id="1_geedc"]
+[ext_resource type="Texture2D" uid="uid://tp4uaudei2m3" path="res://assets/gia_assets/boneco1.png" id="2_tedon"]
+[ext_resource type="Texture2D" uid="uid://drmbaaqpws1vr" path="res://assets/gia_assets/boneco2.png" id="3_cuce3"]
+[ext_resource type="Texture2D" uid="uid://dwbv3pihqsupg" path="res://assets/gia_assets/boneco3.png" id="4_jry4x"]
+[ext_resource type="Texture2D" uid="uid://cu0o6fm75j07l" path="res://assets/gia_assets/boneco4.png" id="5_8vxw5"]
+[ext_resource type="Texture2D" uid="uid://bi812mea6buah" path="res://assets/gia_assets/boneco5.png" id="6_hayea"]
+[ext_resource type="Texture2D" uid="uid://ct1hdw6qd37oj" path="res://assets/gia_assets/boneco6.png" id="7_c0pyl"]
+[ext_resource type="Texture2D" uid="uid://d2osroe2rtvr8" path="res://assets/gia_assets/boneco7.png" id="8_qf5u5"]
+[ext_resource type="Texture2D" uid="uid://cni3xmeqt0fsm" path="res://assets/gia_assets/boneco8.png" id="9_fvvgd"]
+[ext_resource type="Texture2D" uid="uid://bjwx3j82j3t8h" path="res://assets/gia_assets/boneco9.png" id="10_b4pvp"]
+[ext_resource type="Texture2D" uid="uid://dmd216b5r16lv" path="res://assets/gia_assets/boneco10.png" id="11_bkg7w"]
+[ext_resource type="Texture2D" uid="uid://b4tsdmjlb00ct" path="res://assets/gia_assets/boneco11.png" id="12_yf041"]
+[ext_resource type="Texture2D" uid="uid://bsajq4nb083dn" path="res://assets/gia_assets/boneco12.png" id="13_6sbvt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_333xk"]
+size = Vector2(32, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58ks8"]
+size = Vector2(36.531578, 36.063507)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jv8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tedon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cuce3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jry4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8vxw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hayea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_c0pyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qf5u5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fvvgd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_b4pvp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bkg7w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yf041")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_6sbvt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="maca" type="RigidBody2D" unique_id=1322426579]
+mass = 3.089
+inertia = 83.12
+script = ExtResource("1_geedc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=227550275]
+collision_layer = 5
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=205092580]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_333xk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2105230946]
+position = Vector2(0, 1)
+scale = Vector2(0.87595457, 0.83186585)
+shape = SubResource("RectangleShape2D_58ks8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=990136730]
+offset_left = -7.9999995
+offset_top = -7.9999995
+offset_right = 19.596138
+offset_bottom = 28.032837
+scale = Vector2(0.57979125, 0.4440394)
+color = Color(0.28605396, 0.0010171953, 0.5857557, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849335705]
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_2jv8s")
+
+[node name="Timer" type="Timer" parent="." unique_id=685077597]
+wait_time = 0.8
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cs6oldsfs4yj" path="res://scripts/inicio.gd" id="1_00btm"]
 [ext_resource type="PackedScene" uid="uid://i6jdild5b8gw" path="res://cenas/atores/planeta.tscn" id="1_jbx0p"]
-[ext_resource type="PackedScene" uid="uid://boojcu1y6l3vf" path="res://cenas/atores/objeto_teste.tscn" id="3_00btm"]
-[ext_resource type="PackedScene" uid="uid://c8tjdinv0vwdc" path="res://cenas/atores/raptado.tscn" id="4_pyd5d"]
+[ext_resource type="FontFile" uid="uid://dy06frd1qki2s" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="4_pyd5d"]
+[ext_resource type="Script" uid="uid://dgbav601iihp4" path="res://cenas/tempo_txt.gd" id="5_nf2k5"]
 [ext_resource type="PackedScene" uid="uid://c05mbak0aqnb8" path="res://cenas/atores/player.tscn" id="5_yjkqr"]
-[ext_resource type="PackedScene" uid="uid://bt1jnaclwfupt" path="res://cenas/atores/boneco_1.tscn" id="6_nf2k5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
 size = Vector2(618, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdors"]
+size = Vector2(215, 29)
 
 [node name="Inicio" type="Node" unique_id=2071687456]
 script = ExtResource("1_00btm")
@@ -18,24 +20,12 @@ texture_filter = 1
 position = Vector2(320, 1304)
 scale = Vector2(4, 4)
 
-[node name="ObjetoTeste" parent="planeta_" unique_id=1322426579 instance=ExtResource("3_00btm")]
-position = Vector2(-160, -248)
-
-[node name="ObjetoTeste2" parent="planeta_" unique_id=1262605027 instance=ExtResource("3_00btm")]
-position = Vector2(-240, -192)
-
-[node name="ObjetoTeste3" parent="planeta_" unique_id=765796666 instance=ExtResource("3_00btm")]
-position = Vector2(232, -224)
-
-[node name="Raptado" parent="planeta_" unique_id=1229228447 instance=ExtResource("4_pyd5d")]
-position = Vector2(16, -280)
-
-[node name="ObjetoTeste4" parent="planeta_" unique_id=1403545483 instance=ExtResource("6_nf2k5")]
-position = Vector2(-52, -234)
-scale = Vector2(0.25, 0.25)
+[node name="Line2D" type="Line2D" parent="planeta_" unique_id=825693894]
+points = PackedVector2Array(24, -242, 78, -236, 130, -254, 222, -174, 256, -60, 258, 40, 230, 106, 190, 168, 138, 218, 58, 266, 12, 266, -142, 228, -176, 182, -234, 112, -250, 72, -246, -28, -220, -114, -174, -188, -128, -222, -58, -238, -28, -244, -12, -244, 22, -244)
+default_color = Color(1, 1, 1, 0)
 
 [node name="Player" parent="." unique_id=1612335775 instance=ExtResource("5_yjkqr")]
-position = Vector2(320, 208)
+position = Vector2(320, 184)
 
 [node name="ParedeEscape" type="RigidBody2D" parent="." unique_id=1445044767]
 position = Vector2(0, -24)
@@ -45,3 +35,58 @@ freeze = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeEscape" unique_id=1420611305]
 position = Vector2(296, -56)
 shape = SubResource("RectangleShape2D_2jv8s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ParedeEscape" unique_id=1220590707]
+position = Vector2(-107.5, 8)
+shape = SubResource("RectangleShape2D_mdors")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ParedeEscape" unique_id=1705355101]
+position = Vector2(704, 0)
+shape = SubResource("RectangleShape2D_mdors")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ParedeEscape" unique_id=2048585755]
+polygon = PackedVector2Array(-208, 8, -472, -40, -856, 304, -1080, 672, -1216, 1032, -1248, 1368, -1216, 1592, -1200, 1784, -1088, 1968, -952, 2216, -800, 2408, -640, 2552, -472, 2672, -72, 2856, 400, 2912, 952, 2760, 1408, 2432, 1760, 1928, 1880, 1464, 1824, 944, 1640, 512, 1160, 16, 856, -144, 744, -16, 928, 16, 1440, 376, 1656, 696, 1800, 1232, 1800, 1560, 1712, 1832, 1568, 2056, 1328, 2360, 904, 2672, 376, 2824, -208, 2656, -816, 2264, -1176, 1384, -928, 632, -464, 56)
+
+[node name="Lista_objetos" type="ColorRect" parent="." unique_id=246060131]
+offset_left = 512.0
+offset_right = 600.0
+offset_bottom = 112.0
+color = Color(0.3522167, 0, 1.1755697, 0.23921569)
+
+[node name="lista_txt" type="Label" parent="Lista_objetos" unique_id=692234977]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("4_pyd5d")
+theme_override_font_sizes/font_size = 14
+text = "Objetos:
+xx
+xx
+xx
+xx
+xx"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=1420256827]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("4_pyd5d")
+text = "Tempo:"
+
+[node name="tempo_txt" type="Label" parent="Label" unique_id=425029996]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 112.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("4_pyd5d")
+text = "0"
+script = ExtResource("5_nf2k5")
+
+[node name="Timer" type="Timer" parent="Label" unique_id=1259657795]
+autostart = true
+
+[connection signal="fim_de_jogo" from="Player" to="." method="_on_player_fim_de_jogo"]
+[connection signal="lista_objetos" from="Player" to="." method="_on_player_lista_objetos"]
+[connection signal="objeto_pego" from="Player" to="." method="_on_player_objeto_pego"]
+[connection signal="timeout" from="Label/Timer" to="Label/tempo_txt" method="_on_timer_timeout"]

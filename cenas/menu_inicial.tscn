@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://te3qmlnsx5fa"]
+
+[ext_resource type="Script" uid="uid://i8obd3mp67f0" path="res://scripts/menu_inicial.gd" id="1_02fs0"]
+[ext_resource type="FontFile" uid="uid://dy06frd1qki2s" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="1_5y2fb"]
+[ext_resource type="FontFile" uid="uid://pudcxy63gt" path="res://assets/fonts/SovietProgram-BoldItalic.ttf" id="2_i6auh"]
+[ext_resource type="Texture2D" uid="uid://biluce8qfsalq" path="res://assets/gia_assets/nave.png" id="3_5hmyj"]
+[ext_resource type="Script" uid="uid://dcf1pytt2pvov" path="res://cenas/balanca_sprite.gd" id="4_02fs0"]
+[ext_resource type="AudioStream" uid="uid://cwq2vosw2c15j" path="res://assets/music/loop_comeco_by_renan.wav" id="5_5hmyj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mdors"]
+bg_color = Color(0.6597899, 0.61396396, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcsoy"]
+bg_color = Color(0.12955844, 0.12955847, 0.12955844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jhkpj"]
+bg_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sus8f"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7xulr"]
+bg_color = Color(0.098214604, 0.000150192, 0.2283979, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cv2wx"]
+bg_color = Color(0.6, 0.6, 0.99215686, 1)
+
+[sub_resource type="Theme" id="Theme_2jv8s"]
+/colors/new = Color(0.7851941, 0.58183604, 0.15295717, 1)
+/constants/new = 6
+/styles/new = SubResource("StyleBoxFlat_mdors")
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 5
+Button/constants/h_separation = 4
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("1_5y2fb")
+Button/styles/focus = SubResource("StyleBoxFlat_tcsoy")
+Button/styles/hover = SubResource("StyleBoxFlat_jhkpj")
+Button/styles/normal = SubResource("StyleBoxFlat_sus8f")
+Button/styles/pressed = SubResource("StyleBoxFlat_7xulr")
+VBoxContainer/styles/new = SubResource("StyleBoxFlat_cv2wx")
+
+[sub_resource type="Theme" id="Theme_cv2wx"]
+
+[node name="MenuInicial" type="Node2D" unique_id=311487328]
+script = ExtResource("1_02fs0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1159688060]
+z_index = -3
+offset_right = 600.0
+offset_bottom = 480.0
+color = Color(0.18359044, 0.18359044, 0.18359044, 1)
+
+[node name="Button" type="Button" parent="." unique_id=451991750]
+offset_left = 176.0
+offset_top = 160.0
+offset_right = 424.0
+offset_bottom = 224.0
+theme = SubResource("Theme_2jv8s")
+text = "Jogar!"
+
+[node name="Button2" type="Button" parent="." unique_id=1565328121]
+offset_left = 176.0
+offset_top = 256.0
+offset_right = 424.0
+offset_bottom = 320.0
+theme = SubResource("Theme_2jv8s")
+text = "Instruções
+História"
+
+[node name="Button3" type="Button" parent="." unique_id=578506478]
+offset_left = 176.0
+offset_top = 344.0
+offset_right = 424.0
+offset_bottom = 408.0
+theme = SubResource("Theme_2jv8s")
+text = "Sobre"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=670456543]
+position = Vector2(128, 24)
+scale = Vector2(2.5, 2.5)
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1339110486]
+offset_left = -25.599998
+offset_right = 163.19998
+offset_bottom = 41.0
+theme_override_fonts/font = ExtResource("2_i6auh")
+theme_override_font_sizes/font_size = 18
+text = "Buscando
+Conhecimento"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Nave" type="Sprite2D" parent="." unique_id=1272660917]
+position = Vector2(112, 48)
+texture = ExtResource("3_5hmyj")
+script = ExtResource("4_02fs0")
+
+[node name="Timer" type="Timer" parent="Nave" unique_id=227129709]
+wait_time = 0.12
+autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=957707886]
+position = Vector2(320, 128)
+stream = ExtResource("5_5hmyj")
+autoplay = true
+
+[node name="manual" type="ColorRect" parent="." unique_id=1568375451]
+visible = false
+offset_right = 600.0
+offset_bottom = 480.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="manual" unique_id=1193364697]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 568.0
+offset_bottom = 256.0
+theme = SubResource("Theme_cv2wx")
+theme_override_fonts/font = ExtResource("1_5y2fb")
+text = "Bem-vindo! Recruta!
+
+Claro recruta, te daremos uma lista de objetos de nosso interesse. Seu objetivo é simples, você tem que recolher os objetos no menor tempo póssivel!
+
+Os controles da nave são simples:
+Setas ou WASD para andar, espaço para abduzir.
+
+Contamos com você!"
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="manual" unique_id=683359741]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 216.0
+offset_right = 568.0
+offset_bottom = 285.0
+theme = SubResource("Theme_cv2wx")
+theme_override_fonts/font = ExtResource("1_5y2fb")
+theme_override_font_sizes/font_size = 12
+text = "Federação de Vogsphere
+Frota de Construtores Vogon
+Governo Imperial Galáctico - Presidente Zaphod Beeblebrox
+"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="manual" unique_id=686670949]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 344.0
+offset_right = 544.0
+offset_bottom = 408.0
+theme_override_fonts/font = ExtResource("1_5y2fb")
+theme_override_font_sizes/font_size = 30
+text = "Voltar"
+
+[node name="sobre" type="ColorRect" parent="." unique_id=909758871]
+visible = false
+offset_right = 600.0
+offset_bottom = 480.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="sobre" unique_id=318141750]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 568.0
+offset_bottom = 256.0
+theme = SubResource("Theme_cv2wx")
+theme_override_fonts/font = ExtResource("1_5y2fb")
+text = "Feito orgulhosamento na Godot!
+
+Game design, programação e música inicial:
+Renan Tomazini
+
+Assets de art/Pixel Art:
+Giuliana Tomazini
+
+Áudios:"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="sobre" unique_id=273798739]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 304.0
+offset_right = 424.0
+offset_bottom = 320.0
+theme = SubResource("Theme_cv2wx")
+theme_override_fonts/font = ExtResource("1_5y2fb")
+theme_override_font_sizes/font_size = 12
+text = "IAs não usadas e não consultadas"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="sobre" unique_id=1420977071]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 344.0
+offset_right = 544.0
+offset_bottom = 408.0
+theme_override_fonts/font = ExtResource("1_5y2fb")
+theme_override_font_sizes/font_size = 30
+text = "Voltar"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="timeout" from="Nave/Timer" to="Nave" method="_on_timer_timeout"]
+[connection signal="pressed" from="manual/Button" to="." method="_on_button3_pressed"]
+[connection signal="pressed" from="sobre/Button" to="." method="_on_button3_pressed"]

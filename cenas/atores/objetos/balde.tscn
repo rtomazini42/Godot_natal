@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cn7ftlh461vgf"]
+
+[ext_resource type="Texture2D" uid="uid://bd5a2duid6d35" path="res://assets/gia_assets/tinta_(1).png" id="2_bt3cn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_333xk"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58ks8"]
+size = Vector2(18.265789, 19.233871)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jv8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bt3cn")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="balde" type="RigidBody2D" unique_id=1322426579 groups=["baldes"]]
+mass = 3.089
+inertia = 83.12
+
+[node name="Area2D" type="Area2D" parent="." unique_id=227550275]
+collision_layer = 5
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=205092580]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_333xk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2105230946]
+position = Vector2(-2.3841858e-07, 2.0000002)
+scale = Vector2(0.87595457, 0.83186585)
+shape = SubResource("RectangleShape2D_58ks8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=990136730]
+visible = false
+offset_left = -7.9999995
+offset_top = -7.9999995
+offset_right = 19.596138
+offset_bottom = 28.032837
+scale = Vector2(0.57979125, 0.4440394)
+color = Color(0.28605396, 0.0010171953, 0.5857557, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849335705]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_2jv8s")
+animation = &"new_animation"
+
+[node name="Timer" type="Timer" parent="." unique_id=685077597]
+wait_time = 0.8
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
