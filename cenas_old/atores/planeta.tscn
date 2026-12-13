@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bn1hldvof75ol"]
+
+[ext_resource type="Texture2D" uid="uid://cbha08q57rn8u" path="res://assets/provisi.webp" id="1_1stvn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mdors"]
+radius = 167.08865
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2jv8s"]
+radius = 360.0
+
+[node name="Planeta" type="StaticBody2D" unique_id=325617574]
+visibility_layer = 3
+
+[node name="gravityPoint" type="Area2D" parent="." unique_id=257721813]
+visibility_layer = 3
+scale = Vector2(3.1599994, 3.1599994)
+gravity_space_override = 2
+gravity_point = true
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+linear_damp_space_override = 3
+linear_damp = 3.07
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gravityPoint" unique_id=216420759]
+visibility_layer = 3
+shape = SubResource("CircleShape2D_mdors")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=334906164]
+texture_filter = 1
+shape = SubResource("CircleShape2D_2jv8s")
+
+[node name="Provisi" type="Sprite2D" parent="." unique_id=1986032688]
+visibility_layer = 3
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_1stvn")

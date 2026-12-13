@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cwjqgmawbin54"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdors"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
+
+[node name="Rapto_teste" type="RigidBody2D" unique_id=380685560]
+visibility_layer = 2
+inertia = 3.0
+lock_rotation = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1282237825]
+collision_layer = 5
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1603595495]
+shape = SubResource("RectangleShape2D_mdors")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1555384680]
+scale = Vector2(0.87595457, 0.83186585)
+shape = SubResource("RectangleShape2D_2jv8s")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1716417267]
+offset_left = -7.9999995
+offset_top = -7.9999995
+offset_right = 19.596138
+offset_bottom = 28.032837
+scale = Vector2(0.57979125, 0.4440394)
+color = Color(0.1882353, 0.25882354, 0.1764706, 1)

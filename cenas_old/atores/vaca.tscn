@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://blo6s2wffo8h4"]
+
+[ext_resource type="Texture2D" uid="uid://ww4bm2hioq3b" path="res://assets/Sem título.jpeg" id="1_7j7ie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
+size = Vector2(16, 16)
+
+[node name="Vaca" type="RigidBody2D" unique_id=1912503588]
+collision_layer = 5
+collision_mask = 5
+lock_rotation = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=48519348]
+shape = SubResource("RectangleShape2D_2jv8s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2004361602]
+texture = ExtResource("1_7j7ie")

@@ -1,66 +1,55 @@
-[gd_scene format=3 uid="uid://bb3ra4d83b48t"]
+[gd_scene format=3 uid="uid://c05mbak0aqnb8"]
 
-[ext_resource type="Script" uid="uid://bv1f141m0cgny" path="res://player.gd" id="1_y5b3y"]
-[ext_resource type="Texture2D" uid="uid://b2ij66vkmu120" path="res://assets/fike16z16-Sheet.png" id="2_7af68"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xfu7s"]
-atlas = ExtResource("2_7af68")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_t1hvb"]
-atlas = ExtResource("2_7af68")
-region = Rect2(32, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0opdp"]
-atlas = ExtResource("2_7af68")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7kd1s"]
-atlas = ExtResource("2_7af68")
-region = Rect2(96, 0, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_sbxi0"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xfu7s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_t1hvb")
-}],
-"loop": 1,
-"name": &"anda",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0opdp")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7kd1s")
-}],
-"loop": 1,
-"name": &"pula",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://cswwbscgtl5dm" path="res://cenas/atores/player.gd" id="1_y5b3y"]
+[ext_resource type="Texture2D" uid="uid://biluce8qfsalq" path="res://assets/WhatsApp Unknown 2026-12-12 at 9.24.56 PM/nave.png" id="2_y5b3y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
-size = Vector2(32, 48)
+size = Vector2(48, 32)
 
-[node name="player" type="RigidBody2D" unique_id=1683022639]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdors"]
+size = Vector2(32, 95.15035)
+
+[node name="Player" type="Node2D" unique_id=1612335775]
 script = ExtResource("1_y5b3y")
 
-[node name="player" type="AnimatedSprite2D" parent="." unique_id=575964732]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=870774283]
 z_index = 1
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_sbxi0")
+texture_filter = 1
+texture = ExtResource("2_y5b3y")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151225294]
+[node name="nave_area" type="Area2D" parent="." unique_id=1648121505]
+
+[node name="colisao_area" type="CollisionShape2D" parent="nave_area" unique_id=78326906]
 shape = SubResource("RectangleShape2D_2jv8s")
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1846690814]
+[node name="AreaAbdu" type="Area2D" parent="." unique_id=447604230]
+position = Vector2(0, 8)
+scale = Vector2(1, 1.8746749)
+
+[node name="ShapeAreaAbdu" type="CollisionShape2D" parent="AreaAbdu" unique_id=1329863864]
+position = Vector2(0, 50.57517)
+shape = SubResource("RectangleShape2D_mdors")
+
+[node name="faixe" type="ColorRect" parent="AreaAbdu" unique_id=438569565]
+visible = false
+offset_left = -16.0
+offset_top = -1.0668516
+offset_right = 16.0
+offset_bottom = 46.933147
+scale = Vector2(1, 1.6187742)
+color = Color(1, 1, 1, 0.49803922)
+metadata/_edit_use_anchors_ = true
+
+[node name="faixe_part" type="CPUParticles2D" parent="AreaAbdu" unique_id=1127487763]
+z_index = -1
+position = Vector2(0, 51.208878)
+emitting = false
+amount = 10
+lifetime = 1.25
+emission_shape = 1
+emission_sphere_radius = 15.46
+spread = 133.87
+gravity = Vector2(0, -90)
+
+[connection signal="body_entered" from="nave_area" to="." method="_on_nave_area_body_entered"]
+[connection signal="body_entered" from="AreaAbdu" to="." method="_on_area_abdu_body_entered"]

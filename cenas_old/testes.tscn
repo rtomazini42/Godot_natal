@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://bxo6rvoj0sb22"]
+
+[ext_resource type="Texture2D" uid="uid://b2ij66vkmu120" path="res://assets/fike16z16-Sheet.png" id="1_vmnp0"]
+[ext_resource type="Script" uid="uid://fc5a4x1fh6jw" path="res://cenas_old/controle.gd" id="1_xfu7s"]
+[ext_resource type="Texture2D" uid="uid://cbha08q57rn8u" path="res://assets/provisi.webp" id="3_t1hvb"]
+[ext_resource type="PackedScene" uid="uid://bn1hldvof75ol" path="res://cenas_old/atores/planeta.tscn" id="4_0opdp"]
+[ext_resource type="PackedScene" uid="uid://blo6s2wffo8h4" path="res://cenas_old/atores/vaca.tscn" id="5_jxgwd"]
+[ext_resource type="PackedScene" uid="uid://cwjqgmawbin54" path="res://cenas_old/atores/rapto_teste.tscn" id="6_jxgwd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfu7s"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1hvb"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0opdp"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kd1s"]
+atlas = ExtResource("1_vmnp0")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jxgwd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfu7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1hvb")
+}],
+"loop": 1,
+"name": &"anda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0opdp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kd1s")
+}],
+"loop": 1,
+"name": &"pula",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cv2wx"]
+size = Vector2(20, 7.999998)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2jv8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
+size = Vector2(33, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcsoy"]
+size = Vector2(20, 39.333336)
+
+[node name="Controlador" type="Node" unique_id=338349935]
+script = ExtResource("1_xfu7s")
+
+[node name="planeta_old" type="Sprite2D" parent="." unique_id=803672023]
+visible = false
+position = Vector2(-1448, -220)
+scale = Vector2(2.2109375, 2.2109375)
+texture = ExtResource("3_t1hvb")
+
+[node name="Planeta" parent="." unique_id=325617574 instance=ExtResource("4_0opdp")]
+position = Vector2(336, 592)
+
+[node name="Rapto_teste" parent="Planeta" unique_id=380685560 instance=ExtResource("6_jxgwd")]
+position = Vector2(66, -967)
+collision_layer = 4
+collision_mask = 5
+
+[node name="Rapto_teste2" parent="Planeta" unique_id=538555471 instance=ExtResource("6_jxgwd")]
+position = Vector2(-198, -959)
+collision_layer = 4
+collision_mask = 5
+
+[node name="Rapto_teste3" parent="Planeta" unique_id=1200620633 instance=ExtResource("6_jxgwd")]
+position = Vector2(-110, -975)
+collision_layer = 4
+collision_mask = 5
+
+[node name="Vaca" parent="Planeta" unique_id=1912503588 instance=ExtResource("5_jxgwd")]
+position = Vector2(-224, -368)
+collision_layer = 4
+
+[node name="player" type="AnimatedSprite2D" parent="." unique_id=534375295]
+z_index = 1
+position = Vector2(334, 210)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_jxgwd")
+animation = &"anda"
+
+[node name="abdutor" type="Area2D" parent="player" unique_id=1739583633]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/abdutor" unique_id=753753329]
+position = Vector2(0, 8.666672)
+shape = SubResource("RectangleShape2D_cv2wx")
+
+[node name="SpriteAbd" type="ColorRect" parent="player/abdutor" unique_id=1922076096]
+visible = false
+offset_left = -6.0
+offset_top = 4.666667
+offset_right = 6.0
+offset_bottom = 44.666668
+color = Color(1, 0.3882353, 1, 0.40392157)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="player" unique_id=1605621142]
+collision_layer = 3
+collision_mask = 3
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/RigidBody2D" unique_id=885555987]
+position = Vector2(0.6666641, -0.6666667)
+shape = SubResource("CircleShape2D_2jv8s")
+
+[node name="Area2D" type="Area2D" parent="player" unique_id=1775051023]
+position = Vector2(-12.333334, 4.666667)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Area2D" unique_id=291292804]
+position = Vector2(13.000004, -5.333331)
+scale = Vector2(0.33333334, 0.33333334)
+shape = SubResource("RectangleShape2D_2jv8s")
+
+[node name="atrator" type="Area2D" parent="player" unique_id=1024207879]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/atrator" unique_id=210152140]
+position = Vector2(0, 25)
+shape = SubResource("RectangleShape2D_tcsoy")
+
+[connection signal="area_entered" from="player/abdutor" to="." method="_on_abdutor_area_entered"]
+[connection signal="body_entered" from="player/abdutor" to="." method="_on_abdutor_body_entered"]
+[connection signal="body_entered" from="player/Area2D" to="." method="_on_area_2d_body_entered"]

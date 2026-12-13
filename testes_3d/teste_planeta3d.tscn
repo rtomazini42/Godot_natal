@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dggle848kcdrw"]
+
+[ext_resource type="Script" uid="uid://u343hmpfo2c5" path="res://testes_3d/teste_planeta_3d.gd" id="1_nfx0y"]
+[ext_resource type="Texture2D" uid="uid://b76b3slsjtjmv" path="res://assets/provisorio.jpg" id="2_q7n6p"]
+[ext_resource type="Texture2D" uid="uid://cj5ylfkxe7qnv" path="res://icon.svg" id="3_q7n6p"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_2jv8s"]
+radial_segments = 16
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7n6p"]
+albedo_texture = ExtResource("2_q7n6p")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2jv8s"]
+radius = 0.50089633
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7n6p"]
+atlas = ExtResource("3_q7n6p")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydxyq"]
+atlas = ExtResource("3_q7n6p")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7aqmp"]
+atlas = ExtResource("3_q7n6p")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frwa8"]
+atlas = ExtResource("3_q7n6p")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jv8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7n6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydxyq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7aqmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frwa8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="TestePlaneta3d" type="Node3D" unique_id=207656681]
+script = ExtResource("1_nfx0y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1686324114]
+mesh = SubResource("SphereMesh_2jv8s")
+surface_material_override/0 = SubResource("StandardMaterial3D_q7n6p")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="MeshInstance3D" unique_id=919007613]
+can_sleep = false
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/RigidBody3D" unique_id=2109105628]
+shape = SubResource("SphereShape3D_2jv8s")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1365538841]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 0, 0.9481888, 1.3818223)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=426801040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.544009, 2.4341753)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1089335547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58158636, 0)
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_2jv8s")

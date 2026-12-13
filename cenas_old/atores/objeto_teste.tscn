@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dgf1cdxlvkv88"]
+
+[ext_resource type="Texture2D" uid="uid://cj5ylfkxe7qnv" path="res://icon.svg" id="1_58ks8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
+size = Vector2(128, 128)
+
+[node name="Objeto_teste" type="RigidBody2D" unique_id=955509237]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1798972099]
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("1_58ks8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1852393691]
+scale = Vector2(0.27999997, 0.27999997)
+shape = SubResource("RectangleShape2D_2jv8s")

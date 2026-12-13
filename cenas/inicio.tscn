@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dsp7ukgyirfmt"]
+
+[ext_resource type="Script" uid="uid://cs6oldsfs4yj" path="res://scripts/inicio.gd" id="1_00btm"]
+[ext_resource type="PackedScene" uid="uid://i6jdild5b8gw" path="res://cenas/atores/planeta.tscn" id="1_jbx0p"]
+[ext_resource type="PackedScene" uid="uid://boojcu1y6l3vf" path="res://cenas/atores/objeto_teste.tscn" id="3_00btm"]
+[ext_resource type="PackedScene" uid="uid://c8tjdinv0vwdc" path="res://cenas/atores/raptado.tscn" id="4_pyd5d"]
+[ext_resource type="PackedScene" uid="uid://c05mbak0aqnb8" path="res://cenas/atores/player.tscn" id="5_yjkqr"]
+[ext_resource type="PackedScene" uid="uid://bt1jnaclwfupt" path="res://cenas/atores/boneco_1.tscn" id="6_nf2k5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
+size = Vector2(618, 122)
+
+[node name="Inicio" type="Node" unique_id=2071687456]
+script = ExtResource("1_00btm")
+
+[node name="planeta_" parent="." unique_id=1658394530 instance=ExtResource("1_jbx0p")]
+texture_filter = 1
+position = Vector2(320, 1304)
+scale = Vector2(4, 4)
+
+[node name="ObjetoTeste" parent="planeta_" unique_id=1322426579 instance=ExtResource("3_00btm")]
+position = Vector2(-160, -248)
+
+[node name="ObjetoTeste2" parent="planeta_" unique_id=1262605027 instance=ExtResource("3_00btm")]
+position = Vector2(-240, -192)
+
+[node name="ObjetoTeste3" parent="planeta_" unique_id=765796666 instance=ExtResource("3_00btm")]
+position = Vector2(232, -224)
+
+[node name="Raptado" parent="planeta_" unique_id=1229228447 instance=ExtResource("4_pyd5d")]
+position = Vector2(16, -280)
+
+[node name="ObjetoTeste4" parent="planeta_" unique_id=1403545483 instance=ExtResource("6_nf2k5")]
+position = Vector2(-52, -234)
+scale = Vector2(0.25, 0.25)
+
+[node name="Player" parent="." unique_id=1612335775 instance=ExtResource("5_yjkqr")]
+position = Vector2(320, 208)
+
+[node name="ParedeEscape" type="RigidBody2D" parent="." unique_id=1445044767]
+position = Vector2(0, -24)
+disable_mode = 1
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeEscape" unique_id=1420611305]
+position = Vector2(296, -56)
+shape = SubResource("RectangleShape2D_2jv8s")
