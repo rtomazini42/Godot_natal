@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://2nyj2w7xlels"]
+
+[ext_resource type="Texture2D" uid="uid://d07cqsja3ml87" path="res://assets/gia_assets/New Piskel(1).png" id="1_ayh2s"]
+[ext_resource type="Texture2D" uid="uid://c5ecgpidbbbkh" path="res://assets/gia_assets/New Piskel(2).png" id="2_6p0fd"]
+[ext_resource type="Texture2D" uid="uid://ukbuosp15ro5" path="res://assets/gia_assets/New Piskel(3).png" id="3_4vieg"]
+[ext_resource type="Texture2D" uid="uid://dx8hq7mctnd1l" path="res://assets/gia_assets/New Piskel(4).png" id="4_t3h6y"]
+[ext_resource type="Texture2D" uid="uid://1nksedrf5hxp" path="res://assets/gia_assets/New Piskel(5).png" id="5_1ay5o"]
+[ext_resource type="Texture2D" uid="uid://d2wvl1qy1vrxg" path="res://assets/gia_assets/New Piskel(6).png" id="6_22c6e"]
+[ext_resource type="Texture2D" uid="uid://ccgmvsh2g7hd7" path="res://assets/gia_assets/New Piskel(7).png" id="7_blnsj"]
+[ext_resource type="Texture2D" uid="uid://6dd1qe2x5q5y" path="res://assets/gia_assets/New Piskel(8).png" id="8_xdt1l"]
+[ext_resource type="Texture2D" uid="uid://l4txmhlsab3d" path="res://assets/gia_assets/New Piskel(9).png" id="9_nhiev"]
+[ext_resource type="Texture2D" uid="uid://l8euk2njf7mk" path="res://assets/gia_assets/New Piskel(10).png" id="10_k756a"]
+[ext_resource type="Texture2D" uid="uid://b6rwsxadkd8gh" path="res://assets/gia_assets/New Piskel.png" id="11_3nkn2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_333xk"]
+size = Vector2(32, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58ks8"]
+size = Vector2(36.531578, 28.850807)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jv8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ayh2s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6p0fd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4vieg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_t3h6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1ay5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_22c6e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_blnsj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xdt1l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_nhiev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_k756a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3nkn2")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="peixe" type="RigidBody2D" unique_id=1322426579 groups=["peixes"]]
+mass = 3.089
+inertia = 83.12
+
+[node name="Area2D" type="Area2D" parent="." unique_id=227550275]
+collision_layer = 5
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=205092580]
+shape = SubResource("RectangleShape2D_333xk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2105230946]
+position = Vector2(0, -3.5762787e-07)
+scale = Vector2(0.87595457, 0.83186585)
+shape = SubResource("RectangleShape2D_58ks8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=990136730]
+visible = false
+offset_left = -7.9999995
+offset_top = -7.9999995
+offset_right = 19.596138
+offset_bottom = 28.032837
+scale = Vector2(0.57979125, 0.4440394)
+color = Color(0.28605396, 0.0010171953, 0.5857557, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849335705]
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_2jv8s")
+animation = &"new_animation"
+frame = 7
+frame_progress = 0.6299893
+
+[node name="Timer" type="Timer" parent="." unique_id=685077597]
+wait_time = 0.8
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

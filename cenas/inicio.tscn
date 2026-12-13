@@ -2,9 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cs6oldsfs4yj" path="res://scripts/inicio.gd" id="1_00btm"]
 [ext_resource type="PackedScene" uid="uid://i6jdild5b8gw" path="res://cenas/atores/planeta.tscn" id="1_jbx0p"]
+[ext_resource type="Texture2D" uid="uid://c05ulotahv4mq" path="res://assets/gia_assets/antena_(3).png" id="3_lssxa"]
 [ext_resource type="FontFile" uid="uid://dy06frd1qki2s" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="4_pyd5d"]
+[ext_resource type="Texture2D" uid="uid://c7rn1oi1j8n4r" path="res://assets/gia_assets/casa - fazendinha(2).png" id="4_wsdnk"]
+[ext_resource type="Texture2D" uid="uid://baq3gslm3q3e2" path="res://assets/gia_assets/avre(1).png" id="5_lssxa"]
 [ext_resource type="Script" uid="uid://dgbav601iihp4" path="res://cenas/tempo_txt.gd" id="5_nf2k5"]
 [ext_resource type="PackedScene" uid="uid://c05mbak0aqnb8" path="res://cenas/atores/player.tscn" id="5_yjkqr"]
+[ext_resource type="Texture2D" uid="uid://dxnqqarjpug0m" path="res://assets/gia_assets/casa - igrjinha(1).png" id="6_nf2k5"]
+[ext_resource type="Texture2D" uid="uid://bwh4agdimruwh" path="res://assets/gia_assets/avre(2).png" id="6_xqd2y"]
+[ext_resource type="Texture2D" uid="uid://duq6pqbr4drn7" path="res://assets/gia_assets/avre(3).png" id="7_wwtl4"]
+[ext_resource type="Texture2D" uid="uid://djkjlkrgqeq5k" path="res://assets/gia_assets/avre(4).png" id="8_8046a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2jv8s"]
 size = Vector2(618, 122)
@@ -20,12 +27,73 @@ texture_filter = 1
 position = Vector2(320, 1304)
 scale = Vector2(4, 4)
 
-[node name="Line2D" type="Line2D" parent="planeta_" unique_id=825693894]
-points = PackedVector2Array(24, -242, 78, -236, 130, -254, 222, -174, 256, -60, 258, 40, 230, 106, 190, 168, 138, 218, 58, 266, 12, 266, -142, 228, -176, 182, -234, 112, -250, 72, -246, -28, -220, -114, -174, -188, -128, -222, -58, -238, -28, -244, -12, -244, 22, -244)
+[node name="cenario_fixo" type="Node2D" parent="planeta_" unique_id=1520390093]
+position = Vector2(-80, -326)
+scale = Vector2(0.25, 0.25)
+
+[node name="Antena(3)" type="Sprite2D" parent="planeta_/cenario_fixo" unique_id=333193067]
+position = Vector2(173, 374)
+texture = ExtResource("3_lssxa")
+
+[node name="CasaIgrjinha(1)" type="Sprite2D" parent="planeta_/cenario_fixo" unique_id=1571157669]
+position = Vector2(96, 378)
+texture = ExtResource("6_nf2k5")
+
+[node name="CasaFazendinha(2)" type="Sprite2D" parent="planeta_/cenario_fixo" unique_id=319388860]
+position = Vector2(0, 441)
+texture = ExtResource("4_wsdnk")
+
+[node name="Avre(1)" type="Sprite2D" parent="planeta_/cenario_fixo" unique_id=1059227965]
+position = Vector2(128, 372)
+texture = ExtResource("5_lssxa")
+
+[node name="Avre(2)" type="Sprite2D" parent="planeta_/cenario_fixo" unique_id=246683997]
+position = Vector2(64, 372)
+texture = ExtResource("6_xqd2y")
+
+[node name="Avre(3)" type="Sprite2D" parent="planeta_/cenario_fixo" unique_id=481026658]
+position = Vector2(242, 371)
+texture = ExtResource("7_wwtl4")
+
+[node name="Avre(4)" type="Sprite2D" parent="planeta_/cenario_fixo" unique_id=105010652]
+position = Vector2(274, 371)
+texture = ExtResource("8_8046a")
+
+[node name="LinePeixe_1" type="Line2D" parent="planeta_" unique_id=730049178]
+points = PackedVector2Array(-98.25, -226.5, -144.25, -195.5)
 default_color = Color(1, 1, 1, 0)
 
+[node name="LinePeixe_2" type="Line2D" parent="planeta_" unique_id=140386293]
+points = PackedVector2Array(262.75, -75, 254.25, -92.75, 240.75, -122.25)
+default_color = Color(1, 1, 1, 0)
+
+[node name="LinePeixe_3" type="Line2D" parent="planeta_" unique_id=655556786]
+points = PackedVector2Array(148.5, 198.75, 202.75, 155.5, 228.5, 116.25)
+default_color = Color(1, 1, 1, 0)
+
+[node name="LinePeixe_4" type="Line2D" parent="planeta_" unique_id=22005145]
+points = PackedVector2Array(-243.25, 111, -221.25, 163.5, -158, 195)
+default_color = Color(1, 1, 1, 0)
+
+[node name="LinhaTerra" type="Line2D" parent="planeta_" unique_id=1369993538]
+points = PackedVector2Array(-68.5, -243.25, 93.5, -234.75, 154.25, -199.75, 216.75, -137.75)
+default_color = Color(0.012617188, 0.012617188, 0.012617188, 0)
+
+[node name="LinhaTerra2" type="Line2D" parent="planeta_" unique_id=756469097]
+points = PackedVector2Array(251.75, -61.25, 265, 1.5, 260.5, 77.5, 227.5, 121)
+default_color = Color(0.012617188, 0.012617188, 0.012617188, 0)
+
+[node name="LinhaTerra3" type="Line2D" parent="planeta_" unique_id=1994004083]
+points = PackedVector2Array(124.75, 223.75, 29, 252, -15.25, 256.5, -119.25, 225.75)
+default_color = Color(0.012617188, 0.012617188, 0.012617188, 0)
+
+[node name="LinhaTerra4" type="Line2D" parent="planeta_" unique_id=1045244363]
+position = Vector2(-162.75, -84.25)
+points = PackedVector2Array(-2, -121.25, -72.75, -50.75, -107.75, 31, -115.75, 82.25, -83.25, 166.75)
+default_color = Color(0.012617188, 0.012617188, 0.012617188, 0)
+
 [node name="Player" parent="." unique_id=1612335775 instance=ExtResource("5_yjkqr")]
-position = Vector2(320, 184)
+position = Vector2(320, 222)
 
 [node name="ParedeEscape" type="RigidBody2D" parent="." unique_id=1445044767]
 position = Vector2(0, -24)
@@ -48,8 +116,8 @@ shape = SubResource("RectangleShape2D_mdors")
 polygon = PackedVector2Array(-208, 8, -472, -40, -856, 304, -1080, 672, -1216, 1032, -1248, 1368, -1216, 1592, -1200, 1784, -1088, 1968, -952, 2216, -800, 2408, -640, 2552, -472, 2672, -72, 2856, 400, 2912, 952, 2760, 1408, 2432, 1760, 1928, 1880, 1464, 1824, 944, 1640, 512, 1160, 16, 856, -144, 744, -16, 928, 16, 1440, 376, 1656, 696, 1800, 1232, 1800, 1560, 1712, 1832, 1568, 2056, 1328, 2360, 904, 2672, 376, 2824, -208, 2656, -816, 2264, -1176, 1384, -928, 632, -464, 56)
 
 [node name="Lista_objetos" type="ColorRect" parent="." unique_id=246060131]
-offset_left = 512.0
-offset_right = 600.0
+offset_left = 488.0
+offset_right = 576.0
 offset_bottom = 112.0
 color = Color(0.3522167, 0, 1.1755697, 0.23921569)
 
@@ -86,7 +154,30 @@ script = ExtResource("5_nf2k5")
 [node name="Timer" type="Timer" parent="Label" unique_id=1259657795]
 autostart = true
 
+[node name="aviso" type="ColorRect" parent="." unique_id=1442622501]
+visible = false
+offset_left = 152.0
+offset_top = 40.0
+offset_right = 488.0
+offset_bottom = 168.0
+
+[node name="avisotexto" type="Label" parent="aviso" unique_id=1145519171]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 320.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pyd5d")
+text = "oi sou um aviso"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TimerAviso" type="Timer" parent="aviso" unique_id=1989204774]
+wait_time = 5.0
+
 [connection signal="fim_de_jogo" from="Player" to="." method="_on_player_fim_de_jogo"]
 [connection signal="lista_objetos" from="Player" to="." method="_on_player_lista_objetos"]
 [connection signal="objeto_pego" from="Player" to="." method="_on_player_objeto_pego"]
 [connection signal="timeout" from="Label/Timer" to="Label/tempo_txt" method="_on_timer_timeout"]
+[connection signal="timeout" from="aviso/TimerAviso" to="." method="_on_timer_timeout"]

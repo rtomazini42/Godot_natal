@@ -1,73 +1,41 @@
 [gd_scene format=3 uid="uid://m0qin0m42pni"]
 
-[ext_resource type="Script" uid="uid://dtcq85e7lc7cp" path="res://cenas/atores/bonecos.gd" id="1_0xexl"]
-[ext_resource type="Texture2D" uid="uid://tp4uaudei2m3" path="res://assets/gia_assets/boneco1.png" id="2_g8yib"]
-[ext_resource type="Texture2D" uid="uid://drmbaaqpws1vr" path="res://assets/gia_assets/boneco2.png" id="3_7p8lg"]
-[ext_resource type="Texture2D" uid="uid://dwbv3pihqsupg" path="res://assets/gia_assets/boneco3.png" id="4_6rqhr"]
-[ext_resource type="Texture2D" uid="uid://cu0o6fm75j07l" path="res://assets/gia_assets/boneco4.png" id="5_7ejr4"]
-[ext_resource type="Texture2D" uid="uid://bi812mea6buah" path="res://assets/gia_assets/boneco5.png" id="6_fndd8"]
-[ext_resource type="Texture2D" uid="uid://ct1hdw6qd37oj" path="res://assets/gia_assets/boneco6.png" id="7_h61jq"]
-[ext_resource type="Texture2D" uid="uid://d2osroe2rtvr8" path="res://assets/gia_assets/boneco7.png" id="8_1r3er"]
-[ext_resource type="Texture2D" uid="uid://cni3xmeqt0fsm" path="res://assets/gia_assets/boneco8.png" id="9_h231d"]
-[ext_resource type="Texture2D" uid="uid://bjwx3j82j3t8h" path="res://assets/gia_assets/boneco9.png" id="10_3mv8i"]
-[ext_resource type="Texture2D" uid="uid://dmd216b5r16lv" path="res://assets/gia_assets/boneco10.png" id="11_uvk5m"]
-[ext_resource type="Texture2D" uid="uid://b4tsdmjlb00ct" path="res://assets/gia_assets/boneco11.png" id="12_pife8"]
-[ext_resource type="Texture2D" uid="uid://bsajq4nb083dn" path="res://assets/gia_assets/boneco12.png" id="13_d8g4c"]
+[ext_resource type="Script" uid="uid://bfitny0kexau4" path="res://cenas/atores/objetos/pato.gd" id="1_0s46j"]
+[ext_resource type="Texture2D" uid="uid://dj75ci4ersqgu" path="res://assets/gia_assets/pato_(1).png" id="1_dhplt"]
+[ext_resource type="Texture2D" uid="uid://cmg4dp3coeoyl" path="res://assets/gia_assets/pato_(2).png" id="2_0s46j"]
+[ext_resource type="Texture2D" uid="uid://d0w3ejtyv55dg" path="res://assets/gia_assets/pato_(3).png" id="3_yi28k"]
+[ext_resource type="Texture2D" uid="uid://dhjemmtlttl15" path="res://assets/gia_assets/pato_.png" id="4_rra47"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_333xk"]
-size = Vector2(32, 30)
+size = Vector2(28, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58ks8"]
-size = Vector2(36.531578, 36.063507)
+size = Vector2(31.96513, 43.27621)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2jv8s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_g8yib")
+"texture": ExtResource("1_dhplt")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_7p8lg")
+"texture": ExtResource("2_0s46j")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_6rqhr")
+"texture": ExtResource("3_yi28k")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_7ejr4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_fndd8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_h61jq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_1r3er")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_h231d")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_3mv8i")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_uvk5m")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_pife8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_d8g4c")
+"texture": ExtResource("4_rra47")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"new_animation",
 "speed": 5.0
 }]
 
-[node name="pato" type="RigidBody2D" unique_id=1322426579]
+[node name="pato" type="RigidBody2D" unique_id=1322426579 groups=["patos"]]
 mass = 3.089
 inertia = 83.12
-script = ExtResource("1_0xexl")
+script = ExtResource("1_0s46j")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=227550275]
 collision_layer = 5
@@ -75,15 +43,16 @@ collision_mask = 5
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=205092580]
-position = Vector2(0, 1)
+position = Vector2(-2, 4)
 shape = SubResource("RectangleShape2D_333xk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2105230946]
-position = Vector2(0, 1)
+position = Vector2(-2.0000002, 4.000001)
 scale = Vector2(0.87595457, 0.83186585)
 shape = SubResource("RectangleShape2D_58ks8")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=990136730]
+visible = false
 offset_left = -7.9999995
 offset_top = -7.9999995
 offset_right = 19.596138
@@ -94,6 +63,7 @@ color = Color(0.28605396, 0.0010171953, 0.5857557, 1)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849335705]
 position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_2jv8s")
+animation = &"new_animation"
 
 [node name="Timer" type="Timer" parent="." unique_id=685077597]
 wait_time = 0.8

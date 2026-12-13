@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://v64y67yxoss8"]
+
+[ext_resource type="Script" uid="uid://bci888e3gcw5l" path="res://cenas/final.gd" id="1_2w606"]
+[ext_resource type="FontFile" uid="uid://dy06frd1qki2s" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_qm7xc"]
+
+[sub_resource type="Theme" id="Theme_hpw2l"]
+
+[node name="Final" type="Node2D" unique_id=1114273484]
+script = ExtResource("1_2w606")
+
+[node name="tela_final" type="ColorRect" parent="." unique_id=22181063]
+offset_right = 576.0
+offset_bottom = 480.0
+color = Color(0, 0, 0, 1)
+
+[node name="Ok" type="Label" parent="tela_final" unique_id=399392388]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 568.0
+offset_bottom = 48.0
+theme = SubResource("Theme_hpw2l")
+theme_override_fonts/font = ExtResource("2_qm7xc")
+text = "Missão completa, recruta! Tempo recorde!
+Tempo: xxxx"
+autowrap_mode = 2
+
+[node name="agradecimento" type="Label" parent="tela_final" unique_id=29386895]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 48.0
+offset_right = 512.0
+offset_bottom = 117.0
+theme = SubResource("Theme_hpw2l")
+theme_override_fonts/font = ExtResource("2_qm7xc")
+theme_override_font_sizes/font_size = 12
+text = "Federação de Vogsphere
+Frota de Construtores Vogon
+Governo Imperial Galáctico - Presidente Zaphod Beeblebrox
+
+Agradecem a sua eficácia e estabelecem sua nova posição:"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Cargo" type="Label" parent="tela_final" unique_id=1215500811]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 128.0
+offset_right = 512.0
+offset_bottom = 160.0
+theme = SubResource("Theme_hpw2l")
+theme_override_fonts/font = ExtResource("2_qm7xc")
+theme_override_font_sizes/font_size = 31
+text = "Nome do cargo"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="tela_final" unique_id=1793256500]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 384.0
+offset_right = 568.0
+offset_bottom = 448.0
+theme_override_fonts/font = ExtResource("2_qm7xc")
+theme_override_font_sizes/font_size = 30
+text = "Voltar"
+
+[connection signal="recomecar" from="." to="." method="_on_recomecar"]
+[connection signal="pressed" from="tela_final/Button" to="." method="_on_button_pressed"]

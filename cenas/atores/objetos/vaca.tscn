@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://d21v3owicmsmg"]
+
+[ext_resource type="Texture2D" uid="uid://0elt27qlvt37" path="res://assets/gia_assets/vaquinha(1).png" id="1_mfd0y"]
+[ext_resource type="Script" uid="uid://bnykpelx35kgc" path="res://cenas/atores/objetos/vaca.gd" id="1_miwa8"]
+[ext_resource type="Texture2D" uid="uid://6wtxb5cuqyey" path="res://assets/gia_assets/vaquinha(2).png" id="2_miwa8"]
+[ext_resource type="Texture2D" uid="uid://c0rym2g22bxx4" path="res://assets/gia_assets/vaquinha.png" id="3_pnue3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_333xk"]
+size = Vector2(24.41691, 14.212828)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58ks8"]
+size = Vector2(34.248356, 19.89796)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2jv8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mfd0y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_miwa8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pnue3")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="vaca" type="RigidBody2D" unique_id=1322426579 groups=["vacas"]]
+scale = Vector2(1.4, 1.4)
+mass = 3.089
+inertia = 83.12
+script = ExtResource("1_miwa8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=227550275]
+scale = Vector2(1.4, 1.4)
+collision_layer = 5
+collision_mask = 5
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=205092580]
+position = Vector2(2.2959192, 1.7857149)
+scale = Vector2(1.4000001, 1.4000001)
+shape = SubResource("RectangleShape2D_333xk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2105230946]
+position = Vector2(2.9999998, 2.5)
+scale = Vector2(1.3999997, 1.3999997)
+shape = SubResource("RectangleShape2D_58ks8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=990136730]
+visible = false
+offset_left = -7.9999995
+offset_top = -7.9999995
+offset_right = 19.596138
+offset_bottom = 28.032837
+scale = Vector2(0.57979125, 0.4440394)
+color = Color(0.28605396, 0.0010171953, 0.5857557, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849335705]
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_2jv8s")
+animation = &"new_animation"
+frame_progress = 0.20295039
+
+[node name="Timer" type="Timer" parent="." unique_id=685077597]
+wait_time = 0.8
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://i6jdild5b8gw"]
 
-[ext_resource type="Texture2D" uid="uid://bi23raj2dql2i" path="res://assets/terra2.png" id="1_1stvn"]
+[ext_resource type="Texture2D" uid="uid://dguuj3ws50jae" path="res://assets/gia_assets/planeta terra(4).png" id="1_1stvn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_o3qj0"]
 
@@ -8,18 +8,19 @@
 radius = 232.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2jv8s"]
-radius = 400.08
+radius = 400.63
 
 [node name="planeta_" type="StaticBody2D" unique_id=383613951]
 disable_mode = 1
 physics_material_override = SubResource("PhysicsMaterial_o3qj0")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=426373347]
-polygon = PackedVector2Array(-1, 229, -42, 224, -75, 211, -118, 194, -163, 152, -192, 125, -205, 85, -222, 55, -225, 14, -225, -55, -208, -99, -193, -128, -166, -163, -142, -182, -101, -210, -34, -225, 50, -225, 82, -207, 110, -194, 135, -166, 181, -127, 212, -78, 221, -22, 219, 36, 199, 95, 157, 161, 102, 203, 38, 223)
+polygon = PackedVector2Array(67, -221, -68, -222, -67, -207, -137, -173, -173, -155, -174, -136, -208, -120, -207, -102, -224, -70, -241, -41, -242, 67, -218, 69, -215, 95, -164, 142, -128, 178, -110, 192, -99, 206, -68, 206, -68, 223, 69, 225, 68, 205, 120, 207, 123, 185, 210, 96, 225, 66, 243, 50, 242, -16, 227, -46, 227, -67, 206, -113, 155, -172, 135, -175, 118, -194, 81, -204)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=200320883]
 visible = false
 shape = SubResource("CircleShape2D_7nlhx")
+disabled = true
 
 [node name="GravityPoint" type="Area2D" parent="." unique_id=1620382851]
 gravity_space_override = 2
@@ -32,6 +33,5 @@ gravity_direction = Vector2(0, 0)
 shape = SubResource("CircleShape2D_2jv8s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1884174065]
-position = Vector2(-1, -1.0000002)
-scale = Vector2(1.84375, 1.84375)
+scale = Vector2(8.662312, 8.662312)
 texture = ExtResource("1_1stvn")

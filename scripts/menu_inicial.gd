@@ -12,7 +12,8 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	play_apertado.emit("Começou!")
+	print("apertou_play")
+	play_apertado.emit()
 
 
 func _on_button_2_pressed() -> void:

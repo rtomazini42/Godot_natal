@@ -2,10 +2,42 @@
 
 [ext_resource type="Script" uid="uid://c0j8aatd1prgo" path="res://diretor.gd" id="1_0l4c6"]
 [ext_resource type="PackedScene" uid="uid://te3qmlnsx5fa" path="res://cenas/menu_inicial.tscn" id="2_bcrra"]
+[ext_resource type="FontFile" uid="uid://dy06frd1qki2s" path="res://assets/fonts/VCR_OSD_MONO_1.001.ttf" id="3_855k3"]
 
 [node name="diretor" type="Node" unique_id=1412720556]
 script = ExtResource("1_0l4c6")
 
+[node name="controles_celular" type="Node2D" parent="." unique_id=1226951772]
+visible = false
+z_index = 5
+
+[node name="Button" type="Button" parent="controles_celular" unique_id=212829375]
+offset_right = 96.0
+offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("3_855k3")
+text = "Esquerda"
+
+[node name="Button2" type="Button" parent="controles_celular" unique_id=1511720807]
+offset_left = 480.0
+offset_right = 576.0
+offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("3_855k3")
+text = "Direita"
+
+[node name="Button3" type="Button" parent="controles_celular" unique_id=1333928704]
+offset_left = 88.0
+offset_top = 360.0
+offset_right = 480.0
+offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("3_855k3")
+text = "Abduzir"
+
 [node name="MenuInicial" parent="." unique_id=311487328 instance=ExtResource("2_bcrra")]
 
+[connection signal="button_down" from="controles_celular/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="controles_celular/Button" to="." method="_on_button_button_up"]
+[connection signal="button_down" from="controles_celular/Button2" to="." method="_on_button_2_button_down"]
+[connection signal="button_up" from="controles_celular/Button2" to="." method="_on_button_2_button_up"]
+[connection signal="button_down" from="controles_celular/Button3" to="." method="_on_button_3_button_down"]
+[connection signal="button_up" from="controles_celular/Button3" to="." method="_on_button_3_button_up"]
 [connection signal="play_apertado" from="MenuInicial" to="." method="_on_menu_inicial_play_apertado"]
